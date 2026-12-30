@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // Inline checks minimize rule function calls and avoid dynamic bracket lookups
+    function isValidCandidate(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'gender',
+          'firstNameFr', 'lastNameFr', 'firstNameAr', 'lastNameAr',
+          'cnie', 'phone', 'categories',
+          'hasDisease', 'aptitudeStatus', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'gender',
+          'firstNameFr', 'lastNameFr', 'firstNameAr', 'lastNameAr',
+          'cnie', 'cnieExpiry',
+          'birthDate', 'birthPlaceFr', 'birthPlaceAr',
+          'addressFr', 'addressAr',
+          'professionFr', 'professionAr',
+          'phone', 'drivingLicenseNumber',
+          'nationality', 'requestType', 'webReference',
+          'existingLicenseCategory', 'existingLicenseDate', 'existingLicensePlace',
+          'prefecture', 'orderNumber', 'orderYear',
+          'declarationCityFr', 'declarationCityAr', 'declarationDate',
+          'hasDisease', 'diseases',
+          'doctorName', 'doctorCity',
+          'categories',
+          'aptitudeStatus', 'restriction1', 'restriction2', 'restriction3',
+          'weightKg', 'heightCm', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_-]+$')
+        && data.ownerId == request.auth.uid
+        && data.title in ['Mr', 'Mme', 'Mlle']
+        && data.gender in ['M', 'F']
+        && data.firstNameFr is string && data.firstNameFr.size() <= 100
+        && data.lastNameFr is string && data.lastNameFr.size() <= 100
+        && data.firstNameAr is string && data.firstNameAr.size() <= 100
+        && data.lastNameAr is string && data.lastNameAr.size() <= 100
+        && data.cnie is string && data.cnie.size() >= 1 && data.cnie.size() <= 32
+        && data.cnie.matches('^[A-Za-z0-9 -]+$')
+        && data.phone is string && data.phone.size() <= 32
+        && data.phone.matches('^[0-9+ ()-]*$')
+        && data.categories is list
+        && data.categories.size() <= 7
+        && (data.categories.size() == 0 || data.categories[0] is string)
+        && data.categories.hasOnly(['A1_A', 'B_PRIVE', 'B_PUBLIC', 'C', 'EC', 'D', 'ED'])
+        && data.hasDisease is bool
+        && data.aptitudeStatus in ['none', 'without_restrictions', 'with_restrictions']
+        && data.status in ['draft', 'ready', 'printed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('cnieExpiry' in data) || (data.cnieExpiry is string && data.cnieExpiry.size() <= 32))
+        && (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 32))
+        && (!('birthPlaceFr' in data) || (data.birthPlaceFr is string && data.birthPlaceFr.size() <= 150))
+        && (!('birthPlaceAr' in data) || (data.birthPlaceAr is string && data.birthPlaceAr.size() <= 150))
+        && (!('addressFr' in data) || (data.addressFr is string && data.addressFr.size() <= 300))
+        && (!('addressAr' in data) || (data.addressAr is string && data.addressAr.size() <= 500))
+        && (!('professionFr' in data) || (data.professionFr is string && data.professionFr.size() <= 120))
+        && (!('professionAr' in data) || (data.professionAr is string && data.professionAr.size() <= 120))
+        && (!('drivingLicenseNumber' in data) || (data.drivingLicenseNumber is string && data.drivingLicenseNumber.size() <= 50))
+        && (!('nationality' in data) || (data.nationality is string && data.nationality.size() <= 60))
+        && (!('requestType' in data) || data.requestType in ['first', 'extension'])
+        && (!('webReference' in data) || (data.webReference is string && data.webReference.size() <= 60))
+        && (!('existingLicenseCategory' in data) || (data.existingLicenseCategory is string && data.existingLicenseCategory.size() <= 20))
+        && (!('existingLicenseDate' in data) || (data.existingLicenseDate is string && data.existingLicenseDate.size() <= 32))
+        && (!('existingLicensePlace' in data) || (data.existingLicensePlace is string && data.existingLicensePlace.size() <= 100))
+        && (!('prefecture' in data) || (data.prefecture is string && data.prefecture.size() <= 120))
+        && (!('orderNumber' in data) || (data.orderNumber is string && data.orderNumber.size() <= 40))
+        && (!('orderYear' in data) || (data.orderYear is string && data.orderYear.size() <= 10))
+        && (!('declarationCityFr' in data) || (data.declarationCityFr is string && data.declarationCityFr.size() <= 100))
+        && (!('declarationCityAr' in data) || (data.declarationCityAr is string && data.declarationCityAr.size() <= 100))
+        && (!('declarationDate' in data) || (data.declarationDate is string && data.declarationDate.size() <= 32))
+        && (!('diseases' in data) || (data.diseases is string && data.diseases.size() <= 800))
+        && (!('doctorName' in data) || (data.doctorName is string && data.doctorName.size() <= 120))
+        && (!('doctorCity' in data) || (data.doctorCity is string && data.doctorCity.size() <= 100))
+        && (!('restriction1' in data) || (data.restriction1 is string && data.restriction1.size() <= 200))
+        && (!('restriction2' in data) || (data.restriction2 is string && data.restriction2.size() <= 200))
+        && (!('restriction3' in data) || (data.restriction3 is string && data.restriction3.size() <= 200))
+        && (!('weightKg' in data) || (data.weightKg is string && data.weightKg.size() <= 16))
+        && (!('heightCm' in data) || (data.heightCm is string && data.heightCm.size() <= 16))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 800));
+    }
+
+    function isValidUserDefaults(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'prefecture', 'doctorName', 'doctorCity',
+          'declarationCityFr', 'declarationCityAr', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'prefecture', 'doctorName', 'doctorCity',
+          'declarationCityFr', 'declarationCityAr', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.prefecture is string && data.prefecture.size() <= 120
+        && data.doctorName is string && data.doctorName.size() <= 120
+        && data.doctorCity is string && data.doctorCity.size() <= 100
+        && data.declarationCityFr is string && data.declarationCityFr.size() <= 100
+        && data.declarationCityAr is string && data.declarationCityAr.size() <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    // Candidates collection — strictly private per verified owner
+    match /candidates/{candidateId} {
+      allow get: if isSignedIn()
+        && isValidId(candidateId)
+        && resource.data.ownerId == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && isValidId(candidateId)
+        && isValidCandidate(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(candidateId)
+        && isValidCandidate(request.resource.data)
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'title', 'gender',
+            'firstNameFr', 'lastNameFr', 'firstNameAr', 'lastNameAr',
+            'cnie', 'cnieExpiry',
+            'birthDate', 'birthPlaceFr', 'birthPlaceAr',
+            'addressFr', 'addressAr',
+            'professionFr', 'professionAr',
+            'phone', 'drivingLicenseNumber',
+            'nationality', 'requestType', 'webReference',
+            'existingLicenseCategory', 'existingLicenseDate', 'existingLicensePlace',
+            'prefecture', 'orderNumber', 'orderYear',
+            'declarationCityFr', 'declarationCityAr', 'declarationDate',
+            'hasDisease', 'diseases',
+            'doctorName', 'doctorCity',
+            'categories',
+            'aptitudeStatus', 'restriction1', 'restriction2', 'restriction3',
+            'weightKg', 'heightCm', 'notes',
+            'status', 'updatedAt'
+          ]) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        );
+
+      allow delete: if isSignedIn()
+        && isValidId(candidateId)
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    // User defaults (clinic / doctor settings) — strictly private per user
+    match /userDefaults/{userId} {
+      allow get: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId;
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserDefaults(request.resource.data, userId)
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserDefaults(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'prefecture', 'doctorName', 'doctorCity',
+          'declarationCityFr', 'declarationCityAr', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn()
+        && isValidId(userId)
+        && request.auth.uid == userId;
+    }
+  }
+}

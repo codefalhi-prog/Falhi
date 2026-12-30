@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "Candidate": {
+      "title": "Candidate",
+      "description": "A driving license candidate whose Moroccan CNIE details, phone number, and medical dossier data are stored by their authenticated owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who owns this candidate record."
+        },
+        "title": {
+          "type": "string",
+          "enum": ["Mr", "Mme", "Mlle"],
+          "description": "Civility title used on the declaration and medical certificate."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["M", "F"],
+          "description": "Biological sex extracted from CNIE."
+        },
+        "firstNameFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "lastNameFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "firstNameAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "lastNameAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "cnie": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-\\s]+$"
+        },
+        "cnieExpiry": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "birthDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "birthPlaceFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "birthPlaceAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150
+        },
+        "addressFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "addressAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "professionFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "professionAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^[0-9+\\-\\s()]*$"
+        },
+        "drivingLicenseNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "nationality": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "requestType": {
+          "type": "string",
+          "enum": ["first", "extension"]
+        },
+        "webReference": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "existingLicenseCategory": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "existingLicenseDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "existingLicensePlace": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "prefecture": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "orderYear": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "declarationCityFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "declarationCityAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "declarationDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "hasDisease": {
+          "type": "boolean"
+        },
+        "diseases": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "doctorCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "categories": {
+          "type": "array",
+          "description": "Selected driving license categories (max 7)."
+        },
+        "aptitudeStatus": {
+          "type": "string",
+          "enum": ["none", "without_restrictions", "with_restrictions"]
+        },
+        "restriction1": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "restriction2": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "restriction3": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "weightKg": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "heightCm": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "ready", "printed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "gender",
+        "firstNameFr",
+        "lastNameFr",
+        "firstNameAr",
+        "lastNameAr",
+        "cnie",
+        "phone",
+        "categories",
+        "hasDisease",
+        "aptitudeStatus",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDefaults": {
+      "title": "UserDefaults",
+      "description": "Default clinic/auto-ecole preferences per user (doctor name, city, prefecture) to auto-fill new dossiers.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "prefecture": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "doctorCity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "declarationCityFr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "declarationCityAr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "prefecture",
+        "doctorName",
+        "doctorCity",
+        "declarationCityFr",
+        "declarationCityAr",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/candidates/{candidateId}": {
+      "schema": {
+        "$ref": "#/entities/Candidate"
+      },
+      "description": "Private candidate records owned by a single authenticated user, containing CNIE metadata, phone number, and medical dossier values."
+    },
+    "/userDefaults/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserDefaults"
+      },
+      "description": "Private clinic/driving-school defaults (doctor name, prefecture, city) scoped strictly to userId."
+    }
+  }
+}

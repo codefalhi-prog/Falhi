@@ -1,0 +1,10 @@
+{
+  "name": "Remix ملف السياقة الطبي — القارئ الذكي للبطاقة الوطنية",
+  "description": "تطبيق ذكي لقراءة البطاقة الوطنية المغربية وتخزين بيانات المترشحين وأرقام هواتفهم في قاعدة البيانات وتعبئة الملف الطبي لرخصة السياقة تلقائياً للطباعة.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-french: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-arabic);
+    color: #0F172A;
+    background-color: #F7F8FA;
+  }
+
+  .font-french {
+    font-family: var(--font-french);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Official A4 medical dossier sheets */
+.dossier-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #000000;
+  font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  box-sizing: border-box;
+  padding: 15mm 16mm 14mm 16mm;
+  position: relative;
+  border: 1px solid #d4d9e2;
+  margin: 0 auto 24px auto;
+}
+
+.dossier-sheet-ar {
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", Tahoma, sans-serif;
+}
+
+.dotted-fill {
+  display: inline-block;
+  border-bottom: 1.2px dotted #000000;
+  min-height: 1.15em;
+  line-height: 1.15em;
+  vertical-align: bottom;
+  padding: 0 4px 1px 4px;
+  color: #0b2545;
+  font-weight: 600;
+  font-size: 11.2px;
+}
+
+.dotted-line-row {
+  border-bottom: 1.2px dotted #000000;
+  min-height: 21px;
+  padding: 1px 4px 2px 4px;
+  color: #0b2545;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dossier-table th,
+.dossier-table td {
+  border: 1px solid #000000;
+  padding: 4px 7px;
+  vertical-align: middle;
+}
+
+.dossier-table th {
+  font-weight: 700;
+  text-align: center;
+  background: #ffffff;
+}
+
+.dossier-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  border: 1.1px solid #000000;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  color: #000000;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    background: #ffffff !important;
+  }
+
+  .dossier-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 15mm 16mm 14mm 16mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .dossier-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
